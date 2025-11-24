@@ -1,0 +1,52 @@
+<div class="product-catalog">
+  <h2 class="text-center">Product Catalog</h2>
+  <div class="text-end mb-3">
+    <a routerLink="/create" class="btn btn-primary">New Product</a>
+  </div>
+
+  <!-- Toggle Cart Button -->
+  <div class="text-end mb-3">
+    <button (click)="toggleCart()" class="btn btn-secondary">
+      {{ showCart ? 'Hide Cart' : 'Show Cart' }}
+    </button>
+  </div>
+
+  <!-- Cart Items Section -->
+  <div *ngIf="showCart" class="cart-section">
+    <h3>Shopping Cart</h3>
+    <div *ngIf="cartItems.length === 0" class="alert alert-warning">
+      Your cart is empty.
+    </div>
+    <ul class="list-group">
+      <li *ngFor="let item of cartItems" class="list-group-item d-flex align-items-center">
+        <img [src]="item.imageUrl" alt="{{ item.title }}" width="50" height="50" class="me-3" />
+        <div>
+          <strong>{{ item.title }}</strong> - ${{ item.price }} x {{ item.quantity }}
+        </div>
+      </li>
+    </ul>
+    <!-- Place Your Order Button -->
+    <button *ngIf="cartItems.length > 0" (click)="placeOrder()" class="btn btn-success mt-3">
+      Place Your Order
+    </button>
+  </div>
+
+  <!-- Product List Section -->
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let product of products">
+        <div class="card shadow-sm h-100">
+          <img [src]="product.imageurl" class="card-img-top" alt="{{ product.title }}" />
+          <div class="card-body">
+            <h5 class="card-title">{{ product.title }}</h5>
+            <p class="card-text">Likes: {{ product.likes }}</p>
+            <div class="d-flex justify-content-between">
+              <a class="btn btn-primary" [routerLink]="['/details', product.id]">Details</a>
+              <button (click)="addToCart(product)" class="btn btn-success">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

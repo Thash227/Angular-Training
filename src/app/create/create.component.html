@@ -1,0 +1,69 @@
+<div class="create-product-container">
+  <h2 class="text-center">Create New Product</h2>
+  <p class="text-center">Fill out the form below to add a new product.</p>
+
+  <form (ngSubmit)="addProduct()" class="create-product-form">
+    <!-- Title Input -->
+    <div class="form-group">
+      <label for="title">Title:</label>
+      <input
+        type="text"
+        id="title"
+        [(ngModel)]="title"
+        name="title"
+        class="form-control"
+        placeholder="Enter product title"
+        required
+      />
+    </div>
+
+    <!-- Image Selection -->
+    <div class="form-group">
+      <label>Select Image:</label>
+      <div class="image-selection">
+        <img
+          *ngFor="let img of availableImages"
+          [src]="img"
+          alt="Product image"
+          class="image-option"
+          [class.selected]="imageurl === img"
+          (click)="selectImage(img)"
+        />
+      </div>
+    </div>
+
+    <!-- Image URL -->
+    <div class="form-group">
+      <label for="imageurl">Image URL:</label>
+      <input
+        type="text"
+        id="imageurl"
+        [(ngModel)]="imageurl"
+        name="imageurl"
+        class="form-control"
+        readonly
+      />
+    </div>
+
+    <!-- Likes Input -->
+    <div class="form-group">
+      <label for="likes">Likes:</label>
+      <input
+        type="number"
+        id="likes"
+        [(ngModel)]="likes"
+        name="likes"
+        class="form-control"
+        placeholder="Enter initial likes"
+      />
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary btn-block">Add Product</button>
+  </form>
+
+  <div class="text-center mt-3">
+    <a routerLink="/lists" class="btn btn-secondary">← Back to Products</a>
+  </div>
+</div>
+
